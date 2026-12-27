@@ -1,13 +1,35 @@
-# Rado Numbers for x + by = bz
+# Rado numbers for x + by = bz
 
-Public artifacts for **On Rado Numbers for x + by = bz: The b^k Pattern
-and a Threshold Conjecture**.
+Two papers use this repository.
 
-- SSRN: <https://ssrn.com/abstract=6814341>
-- Zenodo concept DOI: <https://doi.org/10.5281/zenodo.18957993>
-- Current Zenodo record: <https://doi.org/10.5281/zenodo.22654788>
+- [On Rado Numbers for x + by = bz. Thresholds and the Limits of Finite Memory](https://doi.org/10.5281/zenodo.18957993) · [SSRN 6814341](https://ssrn.com/abstract=6814341)
+- [Extending Rado Colorings by One Point. Distance Pairs and Compression in Lean 4](https://doi.org/10.5281/zenodo.20346816)
 
-## Contents
+A solution can have repeated entries. For example, extending red, blue, red on the first three points with blue at 4 produces (4,2,4). The pair at distance two only explains why red fails. The full test also considers the other endpoint and a single old point.
+
+## Reproduce the two papers
+
+Run at the repository root with Python 3.10 or newer.
+
+```sh
+python3 src/check_extensions.py
+python3 src/audit_extensions.py
+```
+
+The first command uses the standard library. It enumerates 16,362 triples on 243 points and 24,157 on 296 points. The two five-color certificates differ at position 243. The longer coloring gives a six-color witness on 890 points, checked against 219,484 triples. The same command checks the four-color example on 80 points, extension counts, the exceptional levels and the finite table. A table with 296 distinct keys demonstrates existence. The paper's sharp memory bounds allow an arbitrary finite palette.
+
+The second command uses elan and the pinned Mathlib revision. In `lean4` run `lake exe cache get` to populate the dependency cache. Return to the repository root for the command above. It builds two named targets, checks 21 dependency reports and rejects missing, duplicate and unexpected reports. The only permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+| Claim | File in lean4/RadoNumbers |
+|---|---|
+| Lifting to the end of the last incomplete block and iteration | LastBlock.lean |
+| Exact endpoint test and failure of the all-color distance pair property in base two for every positive k | OnePoint.lean |
+| Reduction to omitted colors under the prior upper bound and prefix compression | OmittedPairs.lean |
+
+Earlier exploratory comments in DPLStructure.lean proposed a universal pair condition. The binary counterexample rules out that route. The definitions and conditional implications in the file remain useful. Full-interval compression and compression of the prefix are separate hypotheses. Historical solver modules contain additional axioms. The audit above tests only its listed declarations. In particular, the general threshold remains open.
+
+## Earlier calculations
+
 
 - SAT encoder for k-color instances of x + by = bz.
 - R_4(3) = 81 Combined-G*-Tree SAT verification artifacts.
@@ -52,7 +74,7 @@ for identifying the stale novelty flags and explaining their correspondence
 with the earlier table, and for documenting its independent corroboration
 of the pattern failure while preserving the earlier attribution.
 
-## Reproduce
+## Reproduce earlier SAT checks
 
 ```bash
 pip install -r requirements.txt
@@ -88,8 +110,7 @@ lean4/RadoNumbers/AxiomAudit.lean
 ```bibtex
 @misc{li2026rado,
   author       = {Li, Alex Chengyu},
-  title        = {On Rado Numbers for $x + by = bz$: The $b^k$ Pattern
-                  and a Threshold Conjecture},
+  title        = {On Rado Numbers for $x + by = bz$: Thresholds and the Limits of Finite Memory},
   year         = {2026},
   note         = {Preprint, SSRN abstract 6814341},
   howpublished = {\url{https://ssrn.com/abstract=6814341}},
